@@ -25,6 +25,7 @@
   --color-paper-3: #d2d0c8;
   --color-card: #f8f7f3;
   --color-ink: #14130e;
+  --color-heading: #26241c;
   --color-ink-2: #514d3f;
   --color-pine: #1c3b2e;
   --color-pine-deep: #122a20;
@@ -126,6 +127,27 @@ h2,
 h3 {
   font-weight: 700;
   font-synthesis-weight: auto;
+}
+
+/* Soften light-surface headings from near-black (#14130e) to warm charcoal (#26241c),
+   preserving dark-surface (`text-paper` / `.field-dark`) and semantic heading colours. */
+:is(h1, h2, h3, h4, h5, h6):not(
+  .field-dark *,
+  [class~="text-paper"],
+  [class~="text-white"],
+  [class~="text-ink-2"],
+  [class~="text-pine"],
+  [class~="text-clay"],
+  [class~="text-slate"],
+  [class~="text-ochre"],
+  [class~="text-emerald-700"],
+  [class~="text-blue-700"]
+) {
+  color: var(--color-heading);
+}
+
+.group:hover :is(h1, h2, h3, h4, h5, h6)[class~="group-hover:text-pine"] {
+  color: var(--color-pine);
 }
 
 .display {
@@ -830,7 +852,7 @@ select.calc-input {
 
 .prose {
   --tw-prose-body: var(--color-ink-2);
-  --tw-prose-headings: var(--color-ink);
+  --tw-prose-headings: var(--color-heading);
   --tw-prose-links: var(--color-pine);
   max-width: 36rem;
   overflow-wrap: anywhere;
